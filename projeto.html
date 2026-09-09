@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Projeto — Carolina Fernandes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap wrap--narrow">
+
+  <header class="site-header">
+    <div class="nav">
+      <a class="nav-name" href="index.html">Carolina Fernandes</a>
+      <a class="back" href="index.html">← Trabalho</a>
+    </div>
+  </header>
+
+  <div id="project-root"></div>
+
+  <div class="next-project">
+    <span class="next-label">Próximo projeto</span>
+    <a class="next-title" id="next-link" href="#"></a>
+  </div>
+
+</div>
+
+<script src="assets/data.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('slug');
+  const idx = PROJECTS.findIndex(p => p.slug === slug);
+  const p = idx >= 0 ? PROJECTS[idx] : PROJECTS[0];
+  const next = PROJECTS[(idx + 1) % PROJECTS.length];
+
+  document.getElementById('page-title').textContent = `${p.title} — Carolina Fernandes`;
+
+  let blocks = '';
+  let n = 2; // 01 é o título/dek acima
+
+  if (p.context) {
+    blocks += `<section class="block"><div class="block-num">0${n}</div><div class="block-heading">Contexto</div><p>${p.context}</p></section>`;
+    n++;
+  }
+
+  blocks += `<section class="block"><div class="block-num">0${n}</div><div class="block-heading">Meu papel</div>
+    <div class="meta-grid">
+      ${p.role.funcao ? `<div class="meta-item"><dt>Função</dt><dd>${p.role.funcao}</dd></div>` : ''}
+      ${p.role.formato ? `<div class="meta-item"><dt>Formato</dt><dd>${p.role.formato}</dd></div>` : ''}
+      ${p.role.extensao ? `<div class="meta-item"><dt>Extensão</dt><dd>${p.role.extensao}</dd></div>` : ''}
+    </div></section>`;
+  n++;
+
+  if (p.theWork || p.excerpt) {
+    blocks += `<section class="block"><div class="block-num">0${n}</div><div class="block-heading">O trabalho</div>`;
+    if (p.theWork) blocks += `<p>${p.theWork}</p>`;
+    if (p.excerpt) blocks += `<div class="excerpt">${p.excerpt}<span class="excerpt-source">${p.excerptSource || ''}</span></div>`;
+    if (p.figureCaption) blocks += `<div class="figure"><div class="figure-img">[ imagem / print ]</div><div class="figure-caption">${p.figureCaption}</div></div>`;
+    blocks += `</section>`;
+    n++;
+  }
+
+  if (p.process || (p.apuracao && p.apuracao.length)) {
+    blocks += `<section class="block"><div class="block-num">0${n}</div><div class="block-heading">Processo</div>`;
+    if (p.process) blocks += `<p>${p.process}</p>`;
+    if (p.apuracao && p.apuracao.length) {
+      blocks += `<ul class="apuracao-list">` + p.apuracao.map(a => `<li><span class="apuracao-label">${a.label}</span><span>${a.value}</span></li>`).join('') + `</ul>`;
+    }
+    blocks += `</section>`;
+    n++;
+  }
+
+  if (p.publication || p.publicationLink) {
+    blocks += `<section class="block"><div class="block-num">0${n}</div><div class="block-heading">Publicação</div>`;
+    if (p.publication) blocks += `<p>${p.publication}</p>`;
+    if (p.publicationLink) blocks += `<a class="cta-publish" href="${p.publicationLink}">Ler a matéria completa →</a>`;
+    blocks += `</section>`;
+  }
+
+  document.getElementById('project-root').innerHTML = `
+    <div class="tag-row"><span class="tag-pill">${p.tag}</span><span>${p.year}</span></div>
+    <h1 class="title">${p.title}</h1>
+    <p class="dek">${p.dek}</p>
+    ${blocks}
+  `;
+
+  const nextLink = document.getElementById('next-link');
+  nextLink.href = `projeto.html?slug=${next.slug}`;
+  nextLink.textContent = `${next.title} →`;
+</script>
+</body>
+</html>
