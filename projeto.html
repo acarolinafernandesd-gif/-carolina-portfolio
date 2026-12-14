@@ -43,7 +43,7 @@
   document.getElementById('page-title').textContent = `${p.title} — Carolina Fernandes`;
 
   let blocks = '';
-  let n = 2; // 01 é o título/dek acima
+  let n = 1;
   const bloco = (titulo, corpo) => { blocks += `<section class="block"><div class="block-num">0${n}</div><div class="block-heading">${titulo}</div>${corpo}</section>`; n++; };
 
   if (p.context) bloco('Contexto', `<p>${p.context}</p>`);
