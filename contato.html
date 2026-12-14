@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contato — Carolina Fernandes</title>
+<meta name="description" content="Fale com Carolina Fernandes, jornalista, redatora e copywriter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -27,36 +28,49 @@
     <h1 class="title" style="font-size:34px;">Vamos conversar</h1>
     <p class="dek" style="margin-bottom:20px;">Para propostas, oportunidades ou só para trocar uma ideia sobre um projeto.</p>
 
-    <!-- NOTA TÉCNICA: este form ainda não envia e-mails de verdade.
-         Para funcionar, ligar a um serviço tipo Formspree/Resend (sem precisar
-         de backend próprio) — ou trocar por um mailto simples enquanto isso. -->
-    <form class="contact-form" onsubmit="event.preventDefault(); alert('Formulário de exemplo — falta conectar a um serviço de envio.');">
+    <!-- O formulário monta a mensagem e abre o app de e-mail da pessoa, já endereçada.
+         Não depende de nenhum serviço externo. -->
+    <form class="contact-form" id="contact-form">
       <div class="field">
         <label for="name">Nome</label>
-        <input type="text" id="name" required>
+        <input type="text" id="name" required autocomplete="name">
       </div>
       <div class="field">
         <label for="email">E-mail</label>
-        <input type="email" id="email" required>
+        <input type="email" id="email" required autocomplete="email">
       </div>
       <div class="field">
         <label for="message">Mensagem</label>
         <textarea id="message" required></textarea>
       </div>
-      <button type="submit" class="submit-btn">Enviar →</button>
+      <button type="submit" class="submit-btn">Escrever e-mail</button>
+      <p class="form-note">Isso abre o seu app de e-mail com a mensagem pronta para enviar.</p>
     </form>
 
     <p style="margin-top:40px;font-size:14px;color:var(--stone);">
-      Ou, se preferir, escreva direto para
-      <a href="mailto:contato@carolinafernandes.com.br" style="color:var(--wine);">contato@carolinafernandes.com.br</a>
+      Ou escreva direto para
+      <a href="mailto:acarolinafernandesd@gmail.com" style="color:var(--wine);">acarolinafernandesd@gmail.com</a>
     </p>
   </section>
 
   <footer class="site-footer">
     <span>© 2026 Carolina Fernandes</span>
-    <a href="mailto:contato@carolinafernandes.com.br">contato@carolinafernandes.com.br</a>
+    <a href="mailto:acarolinafernandesd@gmail.com">acarolinafernandesd@gmail.com</a>
   </footer>
 
 </div>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var msg = document.getElementById('message').value.trim();
+    var assunto = 'Contato pelo portfólio — ' + nome;
+    var corpo = msg + '\n\n—\n' + nome + '\n' + email;
+    window.location.href = 'mailto:acarolinafernandesd@gmail.com?subject=' +
+      encodeURIComponent(assunto) + '&body=' + encodeURIComponent(corpo);
+  });
+</script>
 </body>
 </html>
