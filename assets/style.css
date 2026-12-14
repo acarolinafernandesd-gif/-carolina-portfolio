@@ -294,3 +294,12 @@ body{
   .marquee{margin-top:40px;}
   .marquee span{font-size:18px;}
 }
+
+
+/* ===== Galeria e crédito dos cases (v3) ===== */
+.project-year:empty{display:none;}
+.block-gallery{border-top:1px solid var(--hairline);padding-top:44px;}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;align-items:start;}
+.gallery img{width:100%;height:auto;background:linear-gradient(135deg,#E4DFD3,#D3CDBE);min-height:120px;border-radius:2px;}
+.credit{font-family:'Caveat',cursive;font-size:22px;color:var(--wine);margin-top:22px;}
+@media(max-width:640px){.gallery{grid-template-columns:1fr 1fr;gap:10px;}}
