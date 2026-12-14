@@ -51,7 +51,7 @@ const PROJECTS = [
   { externalUrl: "https://portaldelasparaelas.wordpress.com/2021/12/11/a-lendaria-camisa-8-formiga-anuncia-sua-aposentadoria-pela-selecao-brasileira-feminina/", editorias: ["Jornalismo"], year: "2021", tag: "Portal Delas para Elas", title: "A lendária camisa 8: Formiga anuncia sua aposentadoria pela Seleção Brasileira Feminina", indexNote: "Matéria de esportes." },
   { externalUrl: "https://jpontodepartida.wordpress.com/2022/05/25/conheca-o-afrogames-primeiro-centro-de-formacao-de-atletas-de-e-sports-em-favelas-do-mundo/", editorias: ["Jornalismo"], year: "2022", tag: "Jornal Ponto de Partida", title: "Conheça o AfroGames, primeiro centro de formação de atletas de e-sports em favelas do mundo", indexNote: "Matéria de esportes e cultura." },
   {
-    slug: "yanna-garage", editorias: ["Campanhas"], year: "", tag: "Primeira collab",
+    slug: "yanna-garage", editorias: ["Campanhas"], year: "2026", tag: "Primeira collab",
     title: "Yanna Lavigne × Garage",
     indexNote: "Primeira collab da Garage: narrativa, manifesto e comunicação de lançamento.",
     dek: "Primeira collab da Garage.",
@@ -63,7 +63,7 @@ const PROJECTS = [
     imagens: "yanna", credit: "Design por Jean Wilkerson"
   },
   {
-    slug: "lancamento-copa", editorias: ["Campanhas"], year: "", tag: "Lançamento",
+    slug: "lancamento-copa", editorias: ["Campanhas"], year: "2026", tag: "Lançamento",
     title: "Lançamento Copa",
     indexNote: "Comunicação textual do lançamento, da ideia central às mensagens da campanha.",
     dek: "Responsável pela comunicação textual do lançamento, da ideia central às principais mensagens da campanha.",
@@ -71,7 +71,7 @@ const PROJECTS = [
     imagens: "copa"
   },
   {
-    slug: "carnaval", editorias: ["Campanhas"], year: "", tag: "Campanha",
+    slug: "carnaval", editorias: ["Campanhas"], year: "2025", tag: "Campanha",
     title: "Carnaval",
     indexNote: "Tradução do conceito da campanha para os diferentes pontos de contato da marca.",
     dek: "Tradução do conceito da campanha de Carnaval para os diferentes pontos de contato da marca.",
@@ -79,7 +79,7 @@ const PROJECTS = [
     imagens: "carnaval", credit: "Design por Carolina Kort"
   },
   {
-    slug: "essencia", editorias: ["Campanhas"], year: "2026", tag: "Conceito · Manifesto",
+    slug: "essencia", editorias: ["Campanhas"], year: "2025", tag: "Conceito · Manifesto",
     title: "Essência",
     indexNote: "Comunicação textual do lançamento, da mensagem central aos desdobramentos.",
     dek: "Construí a comunicação textual do lançamento, da mensagem central da campanha aos seus principais desdobramentos.",
@@ -99,7 +99,7 @@ const PROJECTS = [
     imagens: "campanhas"
   },
   {
-    slug: "conteudo-diario", editorias: ["Conteúdo & CRM"], year: "", tag: "Conteúdo diário",
+    slug: "conteudo-diario", editorias: ["Conteúdo & CRM"], year: "2024–2026", tag: "Conteúdo diário",
     title: "Newsletter · Stories · Social · E-commerce",
     indexNote: "Conteúdo para manter a marca em movimento todos os dias.",
     dek: "Conteúdo para manter a marca em movimento todos os dias.",
@@ -107,7 +107,7 @@ const PROJECTS = [
     imagens: "conteudo"
   },
   {
-    slug: "live-shop", editorias: ["Conteúdo & CRM"], year: "", tag: "Evento",
+    slug: "live-shop", editorias: ["Conteúdo & CRM"], year: "2025", tag: "Evento",
     title: "Live Shop",
     indexNote: "Primeira Live Shop da marca: texto de toda a experiência.",
     dek: "Primeira Live Shop da marca: fui responsável pelo texto de toda a experiência.",
@@ -115,7 +115,7 @@ const PROJECTS = [
     imagens: "live"
   },
   {
-    slug: "radar-garage", editorias: ["Informativo"], year: "", tag: "Editorial",
+    slug: "radar-garage", editorias: ["Informativo"], year: "2025", tag: "Editorial",
     title: "Radar",
     indexNote: "Dicas de lugares e experiências nas cidades onde a marca está presente.",
     dek: "Conteúdo editorial com dicas de lugares e experiências nas cidades onde a marca está presente.",
