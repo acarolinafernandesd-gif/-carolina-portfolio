@@ -77,7 +77,8 @@
       const etiqueta = ov.tag || p.tag;
       const a = document.createElement('a');
       a.className = 'project';
-      a.href = p.customUrl || `projeto.html?slug=${p.slug}`;
+      a.href = p.externalUrl || p.customUrl || `projeto.html?slug=${p.slug}`;
+      if (p.externalUrl) { a.target = '_blank'; a.rel = 'noopener'; }
       a.innerHTML = `
         <div class="project-left">
           <span class="project-year">${p.year}</span>
@@ -88,7 +89,7 @@
         </div>
         <div class="project-right">
           <span class="project-tag">${etiqueta}</span>
-          <span class="project-arrow">→</span>
+          <span class="project-arrow">${p.externalUrl ? '↗' : '→'}</span>
         </div>`;
       list.appendChild(a);
     });
