@@ -30,10 +30,14 @@
 
 <script src="assets/data.js"></script>
 <script>
+(function () {
   const params = new URLSearchParams(window.location.search);
   const slug = params.get('slug');
   const idx = PROJECTS.findIndex(p => p.slug === slug);
-  const p = idx >= 0 ? PROJECTS[idx] : PROJECTS[0];
+  // Link antigo ou inexistente volta para a Home; projeto com página própria vai para ela.
+  if (idx < 0) { window.location.replace('index.html'); return; }
+  if (PROJECTS[idx].customUrl) { window.location.replace(PROJECTS[idx].customUrl); return; }
+  const p = PROJECTS[idx];
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
 
   document.getElementById('page-title').textContent = `${p.title} — Carolina Fernandes`;
@@ -88,8 +92,9 @@
   `;
 
   const nextLink = document.getElementById('next-link');
-  nextLink.href = `projeto.html?slug=${next.slug}`;
+  nextLink.href = next.customUrl || `projeto.html?slug=${next.slug}`;
   nextLink.textContent = `${next.title} →`;
+})();
 </script>
 </body>
 </html>
