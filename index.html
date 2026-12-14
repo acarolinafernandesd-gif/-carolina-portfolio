@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Carolina Fernandes — Jornalista, redatora e copywriter</title>
-<meta name="description" content="Portfólio de Carolina Fernandes: reportagens, entrevistas e projetos de conteúdo e comunicação de marca.">
+<meta name="description" content="Portfólio de Carolina Fernandes, jornalista, redatora e copywriter: campanhas, CRM e conteúdo editorial.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wrap--wide">
 
   <header class="site-header">
     <div class="nav">
@@ -24,45 +24,74 @@
     </div>
   </header>
 
-  <div style="padding-top:80px;">
-    <div class="hero-kicker">Jornalista · Redatora · Copywriter</div>
-    <h1 class="hero">Encontro histórias<br>e escrevo <em>onde elas<br>fazem sentido.</em></h1>
-    <p class="hero-sub">O jornalismo me ensinou a apurar, entender contexto e construir narrativa. A experiência com marcas ampliou esse repertório — não o substituiu. Abaixo, uma seleção de trabalhos entre reportagem, entrevista e conteúdo de marca.</p>
-  </div>
-
-  <section class="index">
-    <div class="index-heading">Arquivo de projetos</div>
-    <div class="index-label"><span>Projeto</span><span>Formato</span></div>
-    <div id="project-list"></div>
+  <section class="hero-big">
+    <p class="sr-only">Jornalista, redatora e copywriter.</p>
+    <h1>
+      <span class="hero-row"><span>Encontro histórias</span><span class="pill" aria-hidden="true">Jornalista</span></span>
+      <span class="hero-row"><span class="pill" aria-hidden="true">Redatora</span><span>e escrevo onde</span></span>
+      <span class="hero-row"><em>elas fazem sentido.</em><span class="pill" aria-hidden="true">Copywriter</span></span>
+    </h1>
+    <div class="hero-pills" aria-hidden="true"><span class="pill">Jornalista</span><span class="pill">Redatora</span><span class="pill">Copywriter</span></div>
+    <p class="hero-sub-wide">O jornalismo me ensinou a apurar, entender contexto e construir narrativa. A experiência com marcas ampliou esse repertório, não o substituiu. Abaixo, meus trabalhos organizados por editoria.</p>
   </section>
 
-  <footer class="site-footer">
-    <span>© 2026 Carolina Fernandes</span>
-    <a href="mailto:contato@carolinafernandes.com.br">contato@carolinafernandes.com.br</a>
-  </footer>
+  <main id="editorias"></main>
+  <noscript><p style="padding:40px 0;color:var(--stone);">Para ver os trabalhos, ative o JavaScript ou escreva para acarolinafernandesd@gmail.com.</p></noscript>
 
 </div>
 
+<section class="closing">
+  <div class="wrap wrap--wide">
+    <h2>Vamos conversar</h2>
+    <div class="closing-row">
+      <a class="pill" href="mailto:acarolinafernandesd@gmail.com">acarolinafernandesd@gmail.com</a>
+      <span class="closing-note">Aberta a oportunidades em jornalismo e conteúdo.</span>
+    </div>
+    <div class="closing-foot">© 2026 Carolina Fernandes</div>
+  </div>
+</section>
+
 <script src="assets/data.js"></script>
 <script>
-  const list = document.getElementById('project-list');
-  PROJECTS.forEach(p => {
-    const a = document.createElement('a');
-    a.className = 'project';
-    a.href = `projeto.html?slug=${p.slug}`;
-    a.innerHTML = `
-      <div class="project-left">
-        <span class="project-year">${p.year}</span>
-        <div class="project-main">
-          <div class="project-title">${p.title}</div>
-          <div class="project-note">${p.indexNote}</div>
-        </div>
+  // Monta cada editoria com os trabalhos que declaram essa editoria em data.js.
+  // Editoria sem trabalho não aparece.
+  const root = document.getElementById('editorias');
+  EDITORIAS.forEach(ed => {
+    const itens = PROJECTS.filter(p => (p.editorias || []).includes(ed.nome));
+    if (!itens.length) return;
+
+    const sec = document.createElement('section');
+    sec.className = 'editoria';
+    sec.innerHTML = `
+      <div>
+        <h2 class="editoria-name">${ed.nome}</h2>
+        <p class="editoria-desc">${ed.descricao}</p>
       </div>
-      <div class="project-right">
-        <span class="project-tag">${p.tag}</span>
-        <span class="project-arrow">→</span>
-      </div>`;
-    list.appendChild(a);
+      <div class="editoria-list"></div>`;
+
+    const list = sec.querySelector('.editoria-list');
+    itens.forEach(p => {
+      const ov = (p.porEditoria && p.porEditoria[ed.nome]) || {};
+      const nota = ov.note || p.indexNote;
+      const etiqueta = ov.tag || p.tag;
+      const a = document.createElement('a');
+      a.className = 'project';
+      a.href = p.customUrl || `projeto.html?slug=${p.slug}`;
+      a.innerHTML = `
+        <div class="project-left">
+          <span class="project-year">${p.year}</span>
+          <div class="project-main">
+            <div class="project-title">${p.title}</div>
+            <div class="project-note">${nota}</div>
+          </div>
+        </div>
+        <div class="project-right">
+          <span class="project-tag">${etiqueta}</span>
+          <span class="project-arrow">→</span>
+        </div>`;
+      list.appendChild(a);
+    });
+    root.appendChild(sec);
   });
 </script>
 </body>
