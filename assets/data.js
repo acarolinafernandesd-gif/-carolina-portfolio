@@ -41,7 +41,7 @@ const PROJECTS = [
   },
   {
     slug: "carnaval", editorias: ["Campanhas"], year: "", tag: "Campanha",
-    title: "Carnaval — Garage Rio",
+    title: "Carnaval",
     indexNote: "Tradução do conceito da campanha para os diferentes pontos de contato da marca.",
     dek: "Tradução do conceito da campanha de Carnaval para os diferentes pontos de contato da marca.",
     theWork: "Headlines, textos de campanha e desdobramentos para social, CRM, site e e-commerce, mantendo o mesmo tom em cada formato.",
@@ -49,7 +49,7 @@ const PROJECTS = [
   },
   {
     slug: "essencia", editorias: ["Campanhas"], year: "2026", tag: "Conceito · Manifesto",
-    title: "Essência — Garage Rio",
+    title: "Essência",
     indexNote: "Comunicação textual do lançamento, da mensagem central aos desdobramentos.",
     dek: "Construí a comunicação textual do lançamento, da mensagem central da campanha aos seus principais desdobramentos.",
     context: "Com o lançamento da primeira linha de bem-estar da Garage, surgiu a necessidade de apresentar um novo território da marca sem perder sua identidade. O texto precisava traduzir a experiência dos aromas e conectar o novo produto ao jeito solar e sensorial de viver a marca.",
@@ -77,7 +77,7 @@ const PROJECTS = [
   },
   {
     slug: "live-shop", editorias: ["Conteúdo & CRM"], year: "", tag: "Evento",
-    title: "Live Shop — Garage Rio",
+    title: "Live Shop",
     indexNote: "Primeira Live Shop da marca: texto de toda a experiência.",
     dek: "Primeira Live Shop da marca: fui responsável pelo texto de toda a experiência.",
     theWork: "Roteiro da live, chamadas de divulgação e comunicação nos canais digitais, do convite ao pós-evento.",
@@ -85,7 +85,7 @@ const PROJECTS = [
   },
   {
     slug: "radar-garage", editorias: ["Informativo"], year: "", tag: "Editorial",
-    title: "Radar Garage",
+    title: "Radar",
     indexNote: "Dicas de lugares e experiências nas cidades onde a marca está presente.",
     dek: "Conteúdo editorial com dicas de lugares e experiências nas cidades onde a marca está presente.",
     theWork: "Responsável por novas pautas, curadoria de temas e redação, ampliando o conteúdo e conectando o universo Garage à cultura e ao lifestyle local.",
@@ -93,7 +93,7 @@ const PROJECTS = [
   },
   {
     slug: "calendario-editorial", editorias: ["Informativo"], year: "2025–2026", tag: "Planejamento · Conteúdo",
-    title: "Calendário Editorial Garage",
+    title: "Calendário Editorial",
     indexNote: "Do calendário comercial à pauta publicada — planejamento e direcionamento criativo de conteúdo.",
     dek: "Do calendário comercial à pauta publicada.",
     context: "O calendário editorial organiza a comunicação da Garage ao longo do mês, equilibrando lançamentos, produto, tendências, datas comerciais, comportamento e construção de marca. Mais do que definir o que será publicado, o planejamento transforma cada momento em uma oportunidade de conteúdo.",
