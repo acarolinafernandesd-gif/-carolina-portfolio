@@ -16,6 +16,37 @@ const EDITORIAS = [
 ];
 
 const PROJECTS = [
+  {
+    "slug": "tcc-mulher-jornalismo-esportivo",
+    "editorias": [
+      "Jornalismo"
+    ],
+    "year": "2022",
+    "tag": "Monografia · TCC",
+    "title": "A mulher no jornalismo esportivo: a luta diária para conquistar o seu espaço",
+    "indexNote": "Trabalho de conclusão de curso — Jornalismo, Universidade do Grande Rio, 2022.1.",
+    "dek": "Trabalho de conclusão do curso de Jornalismo da Universidade do Grande Rio Prof. José de Souza Herdy, 2022.1. Orientadora: Mirian Magalhães.",
+    "context": "A mulher ao longo dos anos buscou se livrar do estereótipo de sexo frágil, e de que apenas servia para ser mãe e dona de casa. Este trabalho de conclusão de curso fala sobre a mulher no Jornalismo Esportivo e a sua luta diária para conquistar o seu espaço. Desde a inserção feminina no esporte, até as pioneiras jornalistas nesta editoria.",
+    "theWork": "O objetivo deste trabalho é analisar a presença da mulher no jornalismo esportivo, se ocorreu um crescimento significativo, e se hoje podemos assistir elas como destaque nesta área, que era predominantemente masculina. Por meio das pesquisas bibliográficas, foi possível considerar que hoje, as mulheres estão nos principais noticiários esportivos do país. Seja como apresentadora, repórter, comentarista, narradora, entre outras. Mesmo com as conquistas, a luta ainda não acabou.",
+    "apuracao": [
+      {
+        "label": "Palavras-chave",
+        "value": "Jornalismo esportivo; Feminismo; Meios de comunicação"
+      }
+    ],
+    "lista": {
+      "titulo": "Capítulos",
+      "itens": [
+        "A mulher no esporte",
+        "A importância das conquistas feministas",
+        "A inserção feminina no jornalismo esportivo",
+        "História do jornalismo esportivo no Brasil: radiojornalismo e telejornalismo",
+        "Pioneiras no jornalismo esportivo",
+        "As mulheres no jornalismo digital esportivo",
+        "O mercado do jornalismo esportivo feminino hoje"
+      ]
+    }
+  },
   { externalUrl: "https://portaldelasparaelas.wordpress.com/2021/11/16/a-evolucao-das-mulheres-nos-jogos-olimpicos/", editorias: ["Jornalismo"], year: "2021", tag: "Portal Delas para Elas", title: "A evolução das mulheres nos Jogos Olímpicos", indexNote: "Matéria de esportes." },
   { externalUrl: "https://portaldelasparaelas.wordpress.com/2021/12/11/a-lendaria-camisa-8-formiga-anuncia-sua-aposentadoria-pela-selecao-brasileira-feminina/", editorias: ["Jornalismo"], year: "2021", tag: "Portal Delas para Elas", title: "A lendária camisa 8: Formiga anuncia sua aposentadoria pela Seleção Brasileira Feminina", indexNote: "Matéria de esportes." },
   { externalUrl: "https://jpontodepartida.wordpress.com/2022/05/25/conheca-o-afrogames-primeiro-centro-de-formacao-de-atletas-de-e-sports-em-favelas-do-mundo/", editorias: ["Jornalismo"], year: "2022", tag: "Jornal Ponto de Partida", title: "Conheça o AfroGames, primeiro centro de formação de atletas de e-sports em favelas do mundo", indexNote: "Matéria de esportes e cultura." },
